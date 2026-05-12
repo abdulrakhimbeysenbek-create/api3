@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="bg-gray-900 flex justify-center items-center min-h-screen p-5">
+    
+    <div class="bg-gray-800 w-full max-w-[450px] rounded-2xl flex flex-col p-8 pb-10 items-center text-center relative shadow-2xl border border-gray-700">
+      
+      <h6 id="art-id" class="text-green-400 font-bold tracking-[3px] uppercase text-[10px] mb-6">
+        Art Institute of Chicago
+      </h6>
+
+      <div id="card" class="text-gray-200 mb-2 flex flex-col items-center justify-center w-full">
+        <p class="animate-pulse">Loading...</p>
+      </div>
+
+      <div
+        id="knopka"
+        class="absolute -bottom-7 bg-green-400 p-5 rounded-full cursor-pointer hover:shadow-[0_0_25px_rgba(74,222,128,0.5)] transition-all active:scale-95"
+      >
+        <img src="https://raw.githubusercontent.com/pmnext/advice-generator/main/images/icon-dice.svg" alt="dice" class="w-6 h-6">
+      </div>
+
+    </div>
+
+  <script>
+     
+      const btn = document.getElementById("knopka");
+      const card = document.getElementById("card");
+      const artId = document.getElementById("art-id");
+      
+      const url = "https://dog.ceo/api/breeds/image/random";
+
+      async function getArt() {
+        const response = await fetch(url);
+        const result = await response.json();
+        
+        artId.innerText = "Random Dog";
+        card.innerHTML = `
+          <img src="${result.message}" class="rounded-lg shadow-lg mb-6 max-h-[350px] w-full object-cover">
+          <p class="text-xl font-bold text-white leading-tight">"A Good Boy"</p>
+        `;
+      }
+      
+      btn.addEventListener("click", getArt);
+      getArt();
+    </script>
+  </body>
+</html>
